@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataLean | Transforme seus Dados em Decisões Lucrativas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2a628f; /* Azul marinho mais suave */
+            --accent-color: #00bcd4; /* Azul turquesa vibrante (mantido) */
+            --secondary-accent: #81d4fa; /* Novo azul claro para detalhes */
+            --light-bg: #eef4f7; /* Cinza muito claro, quase branco */
+            --text-color: #4a4a4a; /* Cinza escuro para texto principal */
+            --white: #ffffff; /* Branco puro */
+            --gray: #888888; /* Cinza médio para textos secundários */
+            --font-family: 'Lato', sans-serif;
+            --whatsapp-color: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-color);
+            /* Gradiente ajustado para a nova paleta, mais suave */
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--secondary-accent) 100%);
+            padding-bottom: 5rem;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 1.5rem;
+        }
+
+        header {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        nav {
+            background: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            margin: 0 1.5rem;
+        }
+
+        nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        main {
+            padding-top: 3rem;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2.5rem;
+        }
+
+        section#cursos {
+            /* Fundo de cursos usando o novo light-bg com white */
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-bg) 100%);
+        }
+        
+        section#depoimentos {
+            /* Fundo de depoimentos usando o novo light-bg com white */
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        
+        /* Seção de Lead Magnet */
+        .lead-magnet {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem;
+            border-radius: 10px;
+        }
+
+        .lead-magnet h2 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .lead-magnet .cta-btn {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        /* Seção de Depoimentos */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            font-style: italic;
+            position: relative;
+            text-align: left;
+        }
+
+        .testimonial-card::before {
+            content: "“";
+            font-size: 4rem;
+            color: var(--accent-color);
+            position: absolute;
+            top: 0;
+            left: 1rem;
+        }
+
+        .testimonial-card .author {
+            margin-top: 1.5rem;
+            font-style: normal;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Destaque para o primeiro artigo */
+        .featured-post {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            background: var(--light-bg); /* Usando o novo light-bg */
+        }
+
+        .featured-post:hover {
+            transform: translateY(-5px);
+        }
+
+        .featured-post .post-content {
+            flex: 1;
+        }
+
+        .featured-post h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .featured-post .post-meta {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-post p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-post .read-more {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* Artigos em grid */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .article-card {
+            background: var(--light-bg); /* Usando o novo light-bg */
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-card h3 {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .article-card .post-meta {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        /* Seção de cursos */
+        .course-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .course-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .course-card .price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin: 1rem 0;
+        }
+
+        .course-card .buy-btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: background 0.3s ease;
+        }
+
+        .course-card .buy-btn:hover {
+            background: var(--accent-color);
+        }
+
+        /* Botão flutuante do WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--whatsapp-color);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            background: var(--primary-color);
+            color: var(--white);
+            margin-top: 3rem;
+        }
+
+        .social-icons {
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            font-size: 1.8rem;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            .featured-post {
+                flex-direction: column;
+                text-align: center;
+            }
+            header h1 {
+                font-size: 2.5rem;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav li {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>DataLean</h1>
+            <p>Transforme seus Dados em Decisões Lucrativas e Lidere com Confiança.</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#cursos">Cursos</a></li>
+                <li><a href="#depoimentos">Depoimentos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section id="blog">
+            <h2>Artigos Recentes</h2>
+            <div class="featured-post-container">
+                </div>
+            <div class="articles-grid">
+                </div>
+        </section>
+
+        <section id="cursos">
+            <h2>Nossos Cursos Online</h2>
+            <div class="course-list">
+                </div>
+        </section>
+        
+        <section id="depoimentos">
+            <h2>O que nossos alunos dizem</h2>
+            <div class="testimonial-grid">
+                </div>
+        </section>
+
+        <section class="lead-magnet" id="contato">
+            <h2>Quer ir além?</h2>
+            <p>Baixe nosso e-book gratuito: **Guia Essencial de Lean Six Sigma** e comece a otimizar seus processos hoje mesmo!</p>
+            <a href="#" class="cta-btn">Baixar E-book Grátis</a>
+        </section>
+        
+    </main>
+
+    <a href="https://api.whatsapp.com/send?phone=5511999998888&text=Ol%C3%A1%2C%20visitei%20o%20site%20da%20DataLean%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20cursos%20de%20gest%C3%A3o%20e%20an%C3%A1lise%20de%20dados." class="whatsapp-float" target="_blank" aria-label="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DataLean. Todos os direitos reservados.</p>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/seuusuario" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/sua-empresa" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const blogPostsData = [
+    {
+        title: "Como aplicar o Princípio de Pareto para otimizar seus processos",
+        author: "Equipe DataLean",
+        date: "25 de Agosto, 2025",
+        content: "O Princípio de Pareto, ou regra 80/20, é uma das ferramentas mais poderosas para identificar e priorizar as causas que geram a maior parte dos problemas. Aprenda a aplicá-lo em qualquer contexto.",
+        link: "principio-de-pareto.html"
+    },
+    {
+        title: "Medindo o sucesso: KPIs essenciais para sua estratégia de negócios",
+        author: "Equipe DataLean",
+        date: "20 de Agosto, 2025",
+        content: "KPIs (Key Performance Indicators) são a bússola de qualquer empresa. Descubra quais indicadores você deve monitorar para garantir que seus objetivos sejam alcançados e sua equipe esteja no caminho certo.",
+        link: "kpis-essenciais.html"
+    },
+    {
+        title: "O que é Kanban e como ele pode revolucionar sua gestão de projetos?",
+        author: "Equipe DataLean",
+        date: "15 de Agosto, 2025",
+        content: "O Kanban é um sistema visual para gerenciar o fluxo de trabalho. Saiba como esta metodologia simples e eficaz pode aumentar a produtividade e a transparência em suas tarefas diárias.",
+        link: "o-que-e-kanban.html"
+    },
+    {
+        title: "Análise de Causa Raiz: Guia prático para resolver problemas de forma definitiva",
+        author: "Equipe DataLean",
+        date: "10 de Agosto, 2025",
+        content: "Chega de apagar incêndios! A Análise de Causa Raiz (RCA) é a chave para identificar a origem dos problemas. Conheça as principais técnicas, como o '5 Porquês' e o Diagrama de Ishikawa.",
+        link: "analise-de-causa-raiz.html"
+    },
+    {
+        title: "Dominando o Excel para Análise de Dados: Funções e Truques essenciais",
+        author: "Equipe DataLean",
+        date: "05 de Agosto, 2025",
+        content: "O Excel é mais do que uma planilha. Com este guia, você vai aprender a usar funções avançadas, tabelas dinâmicas e outras ferramentas que o transformarão em um analista de dados completo.",
+        link: "excel-para-analise-de-dados.html"
+    },
+    {
+        title: "Metodologia 5S: Um guia para a organização e eficiência no trabalho",
+        author: "Equipe DataLean",
+        date: "29 de Julho, 2025",
+        content: "O 5S (Seiri, Seiton, Seiso, Seiketsu, Shitsuke) é um conceito japonês que cria um ambiente de trabalho mais limpo, organizado e produtivo. Saiba como implementar essa metodologia passo a passo.",
+        link: "metodologia-5s.html"
+    }
+];
+
+            const coursesData = [
+                {
+                    title: "Curso Completo de Lean Six Sigma White Belt",
+                    description: "Aprenda os conceitos fundamentais para iniciar sua jornada no universo da melhoria contínua.",
+                    price: "R$ 197,00",
+                    link: "https://api.whatsapp.com/send?phone=5511999998888&text=Ol%C3%A1%2C%20visitei%20o%20site%20da%20DataLean%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20curso%20de%20Lean%20Six%20Sigma%20White%20Belt."
+                },
+                {
+                    title: "Análise de Dados com Power BI para Iniciantes",
+                    description: "Crie dashboards impressionantes e tome decisões baseadas em dados com este curso prático.",
+                    price: "R$ 297,00",
+                    link: "https://api.whatsapp.com/send?phone=5511999998888&text=Ol%C3%A1%2C%20visitei%20o%20site%20da%20DataLean%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20curso%20de%20Power%20BI."
+                },
+                {
+                    title: "Excel Avançado para Gestores",
+                    description: "Domine funções, tabelas dinâmicas e automações para otimizar suas análises diárias.",
+                    price: "R$ 247,00",
+                    link: "https://api.whatsapp.com/send?phone=5511999998888&text=Ol%C3%A1%2C%20visitei%20o%20site%20da%20DataLean%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20curso%20de%20Excel%20Avan%C3%A7ado."
+                }
+            ];
+            
+            const testimonialsData = [
+                {
+                    text: "O curso de Power BI da DataLean foi um divisor de águas na minha carreira. As aulas são super práticas e a didática do professor é fantástica. Recomendo a todos!",
+                    author: "Ana Clara, Gerente de Projetos"
+                },
+                {
+                    text: "Sempre tive dificuldades com o Princípio de Pareto, mas o artigo e o curso da DataLean me mostraram como é fácil aplicar essa metodologia no dia a dia. Minha equipe está muito mais produtiva!",
+                    author: "Roberto Filho, Analista de Dados"
+                },
+                {
+                    text: "A qualidade do conteúdo da DataLean é impressionante. É visível que o material é feito por quem entende do assunto. O suporte via WhatsApp também é um grande diferencial.",
+                    author: "Fernanda Costa, Consultora"
+                }
+            ];
+
+            const featuredPostContainer = document.querySelector('.featured-post-container');
+            const articlesGrid = document.querySelector('.articles-grid');
+            const coursesSection = document.querySelector('.course-list');
+            const testimonialsSection = document.querySelector('.testimonial-grid');
+
+            function renderBlogPosts() {
+                const featuredPost = blogPostsData[0];
+                const featuredPostElement = document.createElement('article');
+                featuredPostElement.classList.add('featured-post');
+                featuredPostElement.innerHTML = `
+                    <div class="post-content">
+                        <h3>${featuredPost.title}</h3>
+                        <div class="post-meta">
+                            <span>Por: ${featuredPost.author}</span>
+                            <span>Em: ${featuredPost.date}</span>
+                        </div>
+                        <p>${featuredPost.content}</p>
+                        <a href="${featuredPost.link}" class="read-more">Leia o artigo completo &rarr;</a>
+                    </div>
+                `;
+                featuredPostContainer.appendChild(featuredPostElement);
+
+                blogPostsData.slice(1).forEach(post => {
+                    const postElement = document.createElement('a');
+                    postElement.href = post.link;
+                    postElement.classList.add('article-card');
+                    postElement.innerHTML = `
+                        <h3>${post.title}</h3>
+                        <div class="post-meta">
+                            <span>Por: ${post.author}</span>
+                            <span>Em: ${post.date}</span>
+                        </div>
+                        <p>${post.content}</p>
+                    `;
+                    articlesGrid.appendChild(postElement);
+                });
+            }
+
+            function renderCourses() {
+                coursesData.forEach(course => {
+                    const courseElement = document.createElement('div');
+                    courseElement.classList.add('course-card');
+                    courseElement.innerHTML = `
+                        <h3>${course.title}</h3>
+                        <p>${course.description}</p>
+                        <div class="price">${course.price}</div>
+                        <a href="${course.link}" class="buy-btn" target="_blank">Saber Mais</a>
+                    `;
+                    coursesSection.appendChild(courseElement);
+                });
+            }
+            
+            function renderTestimonials() {
+                testimonialsData.forEach(testimonial => {
+                    const testimonialElement = document.createElement('div');
+                    testimonialElement.classList.add('testimonial-card');
+                    testimonialElement.innerHTML = `
+                        <p>${testimonial.text}</p>
+                        <div class="author">${testimonial.author}</div>
+                    `;
+                    testimonialsSection.appendChild(testimonialElement);
+                });
+            }
+
+            renderBlogPosts();
+            renderCourses();
+            renderTestimonials();
+        });
+    </script>
+</body>
+</html>
