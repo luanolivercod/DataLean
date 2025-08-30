@@ -454,68 +454,56 @@
         document.addEventListener('DOMContentLoaded', () => {
 
             const blogPostsData = [
-    {
-        title: "Como aplicar o Princípio de Pareto para otimizar seus processos",
-        author: "Equipe DataLean",
-        date: "25 de Agosto, 2025",
-        content: "O Princípio de Pareto, ou regra 80/20, é uma das ferramentas mais poderosas para identificar e priorizar as causas que geram a maior parte dos problemas. Aprenda a aplicá-lo em qualquer contexto.",
-        link: "principio-de-pareto.html"
-    },
-    {
-        title: "Medindo o sucesso: KPIs essenciais para sua estratégia de negócios",
-        author: "Equipe DataLean",
-        date: "20 de Agosto, 2025",
-        content: "KPIs (Key Performance Indicators) são a bússola de qualquer empresa. Descubra quais indicadores você deve monitorar para garantir que seus objetivos sejam alcançados e sua equipe esteja no caminho certo.",
-        link: "kpis-essenciais.html"
-    },
-    {
-        title: "O que é Kanban e como ele pode revolucionar sua gestão de projetos?",
-        author: "Equipe DataLean",
-        date: "15 de Agosto, 2025",
-        content: "O Kanban é um sistema visual para gerenciar o fluxo de trabalho. Saiba como esta metodologia simples e eficaz pode aumentar a produtividade e a transparência em suas tarefas diárias.",
-        link: "o-que-e-kanban.html"
-    },
-    {
-        title: "Análise de Causa Raiz: Guia prático para resolver problemas de forma definitiva",
-        author: "Equipe DataLean",
-        date: "10 de Agosto, 2025",
-        content: "Chega de apagar incêndios! A Análise de Causa Raiz (RCA) é a chave para identificar a origem dos problemas. Conheça as principais técnicas, como o '5 Porquês' e o Diagrama de Ishikawa.",
-        link: "analise-de-causa-raiz.html"
-    },
-    {
-        title: "Dominando o Excel para Análise de Dados: Funções e Truques essenciais",
-        author: "Equipe DataLean",
-        date: "05 de Agosto, 2025",
-        content: "O Excel é mais do que uma planilha. Com este guia, você vai aprender a usar funções avançadas, tabelas dinâmicas e outras ferramentas que o transformarão em um analista de dados completo.",
-        link: "excel-para-analise-de-dados.html"
-    },
-    {
-        title: "Metodologia 5S: Um guia para a organização e eficiência no trabalho",
-        author: "Equipe DataLean",
-        date: "29 de Julho, 2025",
-        content: "O 5S (Seiri, Seiton, Seiso, Seiketsu, Shitsuke) é um conceito japonês que cria um ambiente de trabalho mais limpo, organizado e produtivo. Saiba como implementar essa metodologia passo a passo.",
-        link: "metodologia-5s.html"
-    }
-];
+                {
+                    title: "Como aplicar o Princípio de Pareto para otimizar seus processos",
+                    author: "Equipe DataLean",
+                    date: "25 de Agosto, 2025",
+                    content: "O Princípio de Pareto, ou regra 80/20, é uma das ferramentas mais poderosas para identificar e priorizar as causas que geram a maior parte dos problemas. Aprenda a aplicá-lo em qualquer contexto.",
+                    link: "principio-de-pareto.html"
+                },
+                {
+                    title: "Medindo o sucesso: KPIs essenciais para sua estratégia de negócios",
+                    author: "Equipe DataLean",
+                    date: "20 de Agosto, 2025",
+                    content: "KPIs (Key Performance Indicators) são a bússola de qualquer empresa. Descubra quais indicadores você deve monitorar para garantir que seus objetivos sejam alcançados e sua equipe esteja no caminho certo.",
+                    link: "#"
+                },
+                {
+                    title: "O que é Kanban e como ele pode revolucionar sua gestão de projetos?",
+                    author: "Equipe DataLean",
+                    date: "15 de Agosto, 2025",
+                    content: "O Kanban é um sistema visual para gerenciar o fluxo de trabalho. Saiba como esta metodologia simples e eficaz pode aumentar a produtividade e a transparência em suas tarefas diárias.",
+                    link: "principio-de-pareto.html"
+                },
+                {
+                    title: "Análise de Causa Raiz: Guia prático para resolver problemas de forma definitiva",
+                    author: "Equipe DataLean",
+                    date: "10 de Agosto, 2025",
+                    content: "Chega de apagar incêndios! A Análise de Causa Raiz (RCA) é a chave para identificar a origem dos problemas. Conheça as principais técnicas, como o '5 Porquês' e o Diagrama de Ishikawa.",
+                    link: "#"
+                },
+                {
+                    title: "Dominando o Excel para Análise de Dados: Funções e Truques essenciais",
+                    author: "Equipe DataLean",
+                    date: "05 de Agosto, 2025",
+                    content: "O Excel é mais do que uma planilha. Com este guia, você vai aprender a usar funções avançadas, tabelas dinâmicas e outras ferramentas que o transformarão em um analista de dados completo.",
+                    link: "#"
+                },
+                {
+                    title: "Metodologia 5S: Um guia para a organização e eficiência no trabalho",
+                    author: "Equipe DataLean",
+                    date: "29 de Julho, 2025",
+                    content: "O 5S (Seiri, Seiton, Seiso, Seiketsu, Shitsuke) é um conceito japonês que cria um ambiente de trabalho mais limpo, organizado e produtivo. Saiba como implementar essa metodologia passo a passo.",
+                    link: "#"
+                }
+            ];
 
             const coursesData = [
-                {
-                    title: "Curso Completo de Lean Six Sigma White Belt",
-                    description: "Aprenda os conceitos fundamentais para iniciar sua jornada no universo da melhoria contínua.",
-                    price: "R$ 197,00",
-                    link: "https://api.whatsapp.com/send?phone=5511999998888&text=Ol%C3%A1%2C%20visitei%20o%20site%20da%20DataLean%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20curso%20de%20Lean%20Six%20Sigma%20White%20Belt."
-                },
-                {
-                    title: "Análise de Dados com Power BI para Iniciantes",
-                    description: "Crie dashboards impressionantes e tome decisões baseadas em dados com este curso prático.",
-                    price: "R$ 297,00",
-                    link: "https://api.whatsapp.com/send?phone=5511999998888&text=Ol%C3%A1%2C%20visitei%20o%20site%20da%20DataLean%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20curso%20de%20Power%20BI."
-                },
-                {
-                    title: "Excel Avançado para Gestores",
+                                {
+                    title: "Curso de Excel e Power BI: Do Básico ao Avançado",
                     description: "Domine funções, tabelas dinâmicas e automações para otimizar suas análises diárias.",
-                    price: "R$ 247,00",
-                    link: "https://api.whatsapp.com/send?phone=5511999998888&text=Ol%C3%A1%2C%20visitei%20o%20site%20da%20DataLean%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20curso%20de%20Excel%20Avan%C3%A7ado."
+                    price: "R$ 197,00",
+                    link: "https://go.hotmart.com/L101648218F?ap=3eec"
                 }
             ];
             
